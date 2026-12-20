@@ -1,0 +1,27 @@
+$ aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 975050253056.dkr.ecr.us-east-1.amazonaws.com
+Login Succeeded
+
+$ docker build -t amsa/user-api .
+ => [1/6] FROM docker.io/library/python:3.14-alpine
+ => CACHED [2/6] WORKDIR /app
+ => CACHED [3/6] RUN pip install uv==0.9.7
+ => CACHED [4/6] COPY pyproject.toml uv.lock .python-version ./
+ => CACHED [5/6] RUN uv sync --locked --no-dev
+ => CACHED [6/6] COPY . .
+ => => naming to docker.io/amsa/user-api:latest
+
+$ docker tag amsa/user-api:latest 975050253056.dkr.ecr.us-east-1.amazonaws.com/amsa/user-api:latest
+
+$ docker push 975050253056.dkr.ecr.us-east-1.amazonaws.com/amsa/user-api:latest
+The push refers to repository [975050253056.dkr.ecr.us-east-1.amazonaws.com/amsa/user-api]
+d3738e0ebf35: Pushed
+b80b80074b8a: Pushed
+a41bd753a09b: Pushed
+280317197713: Pushed
+22b429b73d02: Pushed
+862e8b431d6a: Pushed
+02b29f28b0d5: Pushed
+8af6d9239477: Pushed
+53dbeea424f7: Pushed
+0530059da67d: Pushed
+latest: digest: sha256:746e518149d589f635652d6f78e7a9d414db0615a485853b9cf09dbb45add9b8 size: 856
