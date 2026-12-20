@@ -1,0 +1,8 @@
+$ curl -X POST http://23.20.40.162:8000/users/ -H 'content-type: application/json' -d '{"username":"ori","name":"Oriol","role":"user","password":"y"}'
+{"username":"ori","name":"Oriol","role":"user","id":1}
+
+$ curl http://23.20.40.162:8000/users/
+[{"username":"ori","name":"Oriol","role":"user","id":1}]
+
+# CloudWatch /ecs/user-api-task:
+Using production PostgreSQL database.
